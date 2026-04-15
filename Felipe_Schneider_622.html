@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Sistema de TI">
+    <meta name="description" content="Portal de Inventário e Documentação de Infraestrutura de TI">
+    <title>Portal de Inventário e Documentação de TI</title>
+</head>
+<body>
+    <header id="topo">
+        <h1>Portal de Inventário e Documentação de TI</h1>
+        <p>Sistema de Gerenciamento de Infraestrutura Tecnológica</p>
+        <p><strong>Departamento:</strong> Tecnologia da Informação | <strong>Versão:</strong> 2.1.0</p>
+    </header>
+
+    <nav>
+        <h2>Menu de Navegação</h2>
+        <ul>
+            <li><a href="#inventario">Inventário de Ativos</a></li>
+            <li><a href="#enderecamento">Planejamento de Rede</a></li>
+            <li><a href="#documentacao">Documentação Técnica</a></li>
+            <li><a href="#monitoramento">Monitoramento de Recursos</a></li>
+            <li><a href="#faq">Soluções e FAQ</a></li>
+            <li><a href="#topologia">Topologia de Rede</a></li>
+        </ul>
+        
+        <h3>Recursos Externos</h3>
+        <ul>
+            <li><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank" rel="noopener">MDN Web Docs - HTML</a></li>
+            <li><a href="https://www.w3.org/TR/html52/" target="_blank" rel="noopener">W3C HTML5 Specification</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="inventario">
+            <h2>Cadastro de Ativos de TI</h2>
+            <article>
+                <h3>Formulário de Registro de Equipamentos</h3>
+                
+                <form action="/api/ativos" method="post">
+                    <fieldset>
+                        <legend>Identificação do Equipamento</legend>
+                        
+                        <label for="hostname">Nome do Host:</label>
+                        <input type="text" id="hostname" name="hostname" placeholder="SRV-PRINCIPAL-01">
+                        <br><br>
+                        
+                        <label for="ip">Endereço IP:</label>
+                        <input type="text" id="ip" name="ip" placeholder="192.168.1.100">
+                        <br><br>
+                        
+                        <label for="memoria">Memória RAM (GB):</label>
+                        <input type="number" id="memoria" name="memoria" min="1" max="512" step="1" value="8">
+                        <br><br>
+                        
+                        <label for="fabricante">Fabricante:</label>
+                        <input type="text" id="fabricante" name="fabricante" list="fabricantes" placeholder="Digite ou selecione">
+                        <datalist id="fabricantes">
+                            <option value="Dell Technologies">
+                            <option value="HP Inc.">
+                            <option value="Cisco Systems">
+                            <option value="Lenovo">
+                            <option value="HPE (Hewlett Packard Enterprise)">
+                        </datalist>
+                        <br><br>
+                    </fieldset>
+                    
+                    <fieldset>
+                        <legend>Configuração do Sistema Operacional</legend>
+                        
+                        <label for="sistema">Sistema Operacional:</label>
+                        <select id="sistema" name="sistema">
+                            <optgroup label="Sistemas Windows">
+                                <option value="win-server-2022">Windows Server 2022</option>
+                                <option value="win-server-2019">Windows Server 2019</option>
+                                <option value="win-11">Windows 11 Pro</option>
+                                <option value="win-10">Windows 10 Pro</option>
+                            </optgroup>
+                            <optgroup label="Sistemas Linux">
+                                <option value="ubuntu-22">Ubuntu Server 22.04 LTS</option>
+                                <option value="debian-11">Debian 11 (Bullseye)</option>
+                                <option value="centos-8">CentOS Stream 8</option>
+                                <option value="rhel-9">Red Hat Enterprise Linux 9</option>
+                            </optgroup>
+                            <optgroup label="Outros Sistemas">
+                                <option value="esxi-7">VMware ESXi 7.0</option>
+                                <option value="proxmox">Proxmox VE</option>
+                            </optgroup>
+                        </select>
+                        <br><br>
+                        
+                        <label for="tipo">Tipo de Equipamento:</label>
+                        <select id="tipo" name="tipo">
+                            <option value="servidor">Servidor</option>
+                            <option value="workstation">Estação de Trabalho</option>
+                            <option value="switch">Switch de Rede</option>
+                            <option value="roteador">Roteador</option>
+                            <option value="firewall">Firewall</option>
+                        </select>
+                        <br><br>
+                    </fieldset>
+                    
+                    <fieldset>
+                        <legend>Observações e Status</legend>
+                        
+                        <label for="observacoes">Observações Técnicas:</label><br>
+                        <textarea id="observacoes" name="observacoes" rows="4" cols="50" 
+                                  placeholder="Informações adicionais sobre o equipamento..."></textarea>
+                        <br><br>
+                        
+                        <input type="checkbox" id="ativo" name="ativo" checked>
+                        <label for="ativo">Equipamento Ativo</label>
+                        <br><br>
+                        
+                        <input type="submit" value="Cadastrar Ativo">
+                        <input type="reset" value="Limpar Formulário">
+                    </fieldset>
+                </form>
+            </article>
+        </section>
+
+        <section id="enderecamento">
+            <h2>Planejamento de Endereçamento IP</h2>
+            <article>
+                <h3>Tabela de Alocação de Redes por Setor</h3>
+                
+                <table border="1">
+                    <caption>Distribuição de VLANs e Sub-redes Corporativas</caption>
+                    <thead>
+                        <tr>
+                            <th>VLAN ID</th>
+                            <th>Nome do Setor</th>
+                            <th>Rede/Máscara</th>
+                            <th>Gateway</th>
+                            <th>Range Utilizável</th>
+                            <th>Hosts Disponíveis</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10</td>
+                            <td>Administração</td>
+                            <td>192.168.10.0/24</td>
+                            <td>192.168.10.1</td>
+                            <td>192.168.10.2 - 192.168.10.254</td>
+                            <td>253</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>Desenvolvimento</td>
+                            <td>192.168.20.0/24</td>
+                            <td>192.168.20.1</td>
+                            <td>192.168.20.2 - 192.168.20.254</td>
+                            <td>253</td>
+                        </tr>
+                        <tr>
+                            <td>30</td>
+                            <td>Produção</td>
+                            <td>192.168.30.0/24</td>
+                            <td>192.168.30.1</td>
+                            <td>192.168.30.2 - 192.168.30.254</td>
+                            <td>253</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">40</td>
+                            <td rowspan="2">Servidores Críticos</td>
+                            <td>10.0.40.0/25</td>
+                            <td>10.0.40.1</td>
+                            <td>10.0.40.2 - 10.0.40.126</td>
+                            <td>125</td>
+                        </tr>
+                        <tr>
+                            <td>10.0.40.128/25</td>
+                            <td>10.0.40.129</td>
+                            <td>10.0.40.130 - 10.0.40.254</td>
+                            <td>125</td>
+                        </tr>
+                        <tr>
+                            <td>50</td>
+                            <td>DMZ (Zona Desmilitarizada)</td>
+                            <td>172.16.50.0/28</td>
+                            <td>172.16.50.1</td>
+                            <td>172.16.50.2 - 172.16.50.14</td>
+                            <td>13</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4"><strong>Total de Redes Configuradas</strong></td>
+                            <td colspan="2"><strong>6 Sub-redes Ativas</strong></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">
+                                <em>Atualização: <time datetime="2025-04-14">14 de Abril de 2025</time></em> | 
+                                Responsável: Equipe de Redes
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </article>
+        </section>
+
+        <section id="documentacao">
+            <h2>Documentação de Código e Logs</h2>
+            
+            <article>
+                <h3>Script de Backup Automatizado</h3>
+                <p>Script em linguagem C para compressão de arquivos de log:</p>
+                
+                <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char comando[256];
+    char diretorio[] = "/var/log/sistema";
+    
+    printf("Iniciando backup de logs...\n");
+    
+    sprintf(comando, "tar -czf backup_logs_%s.tar.gz %s", 
+            "20250414", diretorio);
+    
+    if (system(comando) == 0) {
+        printf("Backup concluído com sucesso!\n");
+        return 0;
+    } else {
+        fprintf(stderr, "Erro ao executar backup.\n");
+        return 1;
+    }
+}</code></pre>
+            </article>
+            
+            <article>
+                <h3>Comandos de Terminal Essenciais</h3>
+                <p>Comandos frequentes para administração do servidor:</p>
+                
+                <ul>
+                    <li>Verificar status do serviço: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> e digite <code>systemctl status nginx</code></li>
+                    <li>Reiniciar serviço de rede: <code>sudo systemctl restart networking</code></li>
+                    <li>Monitorar uso de disco: <code>df -h</code></li>
+                    <li>Verificar processos ativos: <code>top</code> ou <code>htop</code></li>
+                </ul>
+            </article>
+            
+            <article>
+                <h3>Exemplo de Log de Sistema</h3>
+                <p>Saída de erro capturada do sistema operacional:</p>
+                
+                <samp>
+[2025-04-14 10:23:45] ERROR: Failed to connect to database server at 192.168.30.10:3306
+[2025-04-14 10:23:45] WARNING: Retrying connection in 5 seconds...
+[2025-04-14 10:23:50] INFO: Database connection established successfully
+[2025-04-14 10:24:01] CRITICAL: Disk usage exceeded 90% on /dev/sda1
+</samp>
+            </article>
+            
+            <article>
+                <h3>Glossário de Termos Técnicos</h3>
+                <dl>
+                    <dt><abbr title="Dynamic Host Configuration Protocol">DHCP</abbr></dt>
+                    <dd>Protocolo de configuração dinâmica de hosts para distribuição automática de endereços IP.</dd>
+                    
+                    <dt><abbr title="Domain Name System">DNS</abbr></dt>
+                    <dd>Sistema de nomes de domínio que traduz nomes em endereços IP.</dd>
+                    
+                    <dt><abbr title="Virtual Local Area Network">VLAN</abbr></dt>
+                    <dd>Rede local virtual que segmenta logicamente uma rede física.</dd>
+                    
+                    <dt><abbr title="Secure Shell">SSH</abbr></dt>
+                    <dd>Protocolo de rede criptográfico para comunicação segura com servidores remotos.</dd>
+                    
+                    <dt><abbr title="Hypertext Transfer Protocol Secure">HTTPS</abbr></dt>
+                    <dd>Versão segura do protocolo HTTP que utiliza criptografia SSL/TLS.</dd>
+                </dl>
+            </article>
+        </section>
+
+        <section id="monitoramento">
+            <h2>Monitoramento de Recursos do Sistema</h2>
+            
+            <article>
+                <h3>Status de Carga dos Ativos</h3>
+                
+                <h4>Estação de Processamento de IA (WRK-GPU-01)</h4>
+                <p>Uso de CPU: <progress value="42" max="100">42%</progress> 42%</p>
+                <p>Uso de GPU (NVIDIA RTX): <progress value="88" max="100">88%</progress> 88%</p>
+                <p>Memória RAM: <progress value="14.5" max="32">14.5GB de 32GB</progress> 45%</p>
+                <p>Memória VRAM (GPU): <progress value="6.1" max="12">6.1GB de 12GB</progress> 50%</p>
+                <p>Disco Rígido (SSD): <meter value="0.45" min="0" max="1" low="0.6" high="0.85" optimum="0.3">45%</meter> 45% utilizado</p>
+                
+                <h4>Servidor de Banco de Dados (SRV-DB-01)</h4>
+                <p>Uso de CPU: <progress value="75" max="100">75%</progress> 75%</p>
+                <p>Memória RAM: <progress value="28" max="32">28GB de 32GB</progress> 87%</p>
+                <p>I/O de Disco (Leitura/Escrita): <progress value="60" max="100">60%</progress> 60% de IOPS</p>
+                <p>Disco Rígido: <meter value="0.55" min="0" max="1" low="0.6" high="0.85" optimum="0.3">55%</meter> 55% utilizado</p>
+                
+                <h4>Gateway de Rede (RTR-CORE-01)</h4>
+                <p>Uso de CPU: <progress value="15" max="100">15%</progress> 15%</p>
+                <p>Uso de Banda (Throughput): <progress value="820" max="1000">820 Mbps</progress> 82% do link</p>
+                <p>Memória RAM: <progress value="1.2" max="4">1.2GB de 4GB</progress> 30%</p>
+            </article>
+        </section>
+
+        <section id="faq">
+            <h2>Perguntas Frequentes e Soluções</h2>
+            
+            <article>
+                <h3>Base de Conhecimento Técnico</h3>
+                
+                <details>
+                    <summary>Como configurar um endereço IP estático no Ubuntu Server?</summary>
+                    <p>Para configurar um IP estático no Ubuntu 22.04 usando Netplan:</p>
+                    <ol>
+                        <li>Edite o arquivo de configuração: <code>sudo nano /etc/netplan/00-installer-config.yaml</code></li>
+                        <li>Adicione a configuração de rede estática</li>
+                        <li>Aplique as mudanças: <code>sudo netplan apply</code></li>
+                        <li>Verifique a conexão: <code>ip addr show</code></li>
+                    </ol>
+                </details>
+                
+                <details>
+                    <summary>O que fazer quando o servidor não responde ao ping?</summary>
+                    <p>Passos para diagnóstico de conectividade:</p>
+                    <ol>
+                        <li>Verifique se o cabo de rede está conectado corretamente</li>
+                        <li>Confirme se o firewall não está bloqueando pacotes ICMP</li>
+                        <li>Use <code>ip link show</code> para verificar o status da interface</li>
+                        <li>Teste a conectividade com <code>traceroute</code> ou <code>mtr</code></li>
+                        <li>Verifique logs do sistema: <code>journalctl -xe</code></li>
+                    </ol>
+                </details>
+                
+                <details>
+                    <summary>Como resolver erro de autenticação SSH?</summary>
+                    <p>Soluções comuns para problemas de <abbr title="Secure Shell">SSH</abbr>:</p>
+                    <ul>
+                        <li>Verifique as permissões da pasta <code>~/.ssh</code> (deve ser 700)</li>
+                        <li>Confirme se a chave pública está em <code>~/.ssh/authorized_keys</code></li>
+                        <li>Verifique o arquivo de configuração: <code>/etc/ssh/sshd_config</code></li>
+                        <li>Reinicie o serviço: <code>sudo systemctl restart sshd</code></li>
+                        <li>Confira os logs: <code>sudo tail -f /var/log/auth.log</code></li>
+                    </ul>
+                </details>
+                
+                <details>
+                    <summary>Procedimento para backup de banco de dados MySQL</summary>
+                    <p>Comando para criar backup completo do MySQL:</p>
+                    <pre><code>mysqldump -u root -p --all-databases &gt; backup_mysql_$(date +%Y%m%d).sql
+gzip backup_mysql_$(date +%Y%m%d).sql</code></pre>
+                    <p>Para restaurar o backup:</p>
+                    <pre><code>gunzip backup_mysql_20250414.sql.gz
+mysql -u root -p &lt; backup_mysql_20250414.sql</code></pre>
+                </details>
+                
+                <details>
+                    <summary>Status: Servidor com disco acima de 90% de uso</summary>
+                    <p>PROCEDIMENTO DE MANUTENÇÃO</p>
+                    <ol>
+                        <li>Identifique arquivos grandes: <code>du -sh /* | sort -h</code></li>
+                        <li>Limpe logs antigos: <code>sudo journalctl --vacuum-time=7d</code></li>
+                        <li>Remova pacotes desnecessários: <code>sudo apt autoremove</code></li>
+                        <li>Verifique arquivos temporários em <code>/tmp</code></li>
+                        <li>IP para expansão de disco: 192.168.30.15</li>
+                    </ol>
+                </details>
+            </article>
+        </section>
+
+        <section id="topologia">
+            <h2>Diagrama de Topologia</h2>
+            
+            <article>
+                <h3>Arquitetura da Rede Corporativa</h3>
+                
+                <figure>
+                    <img src="https://via.placeholder.com/800x600/0066cc/ffffff?text=Topologia+de+Rede+Corporativa" 
+                         alt="Diagrama de topologia de rede mostrando firewall, switches, servidores e estações de trabalho conectados em camadas hierárquicas com segregação por VLANs" 
+                         width="800" 
+                         height="600">
+                    <figcaption>
+                        <strong>Figura 1:</strong> Topologia de rede em três camadas (Core, Distribuição e Acesso) 
+                        com segregação de tráfego por <abbr title="Virtual Local Area Network">VLAN</abbr> 
+                        e redundância de links através de protocolos de alta disponibilidade.
+                    </figcaption>
+                </figure>
+                
+                <p>A arquitetura implementa os seguintes componentes principais:</p>
+                <ul>
+                    <li><strong>Camada Core:</strong> Roteadores de alta performance com links redundantes</li>
+                    <li><strong>Camada de Distribuição:</strong> Switches L3 com roteamento inter-VLAN</li>
+                    <li><strong>Camada de Acesso:</strong> Switches L2 para conexão de dispositivos finais</li>
+                    <li><strong>Segurança:</strong> Firewall de próxima geração com IPS/IDS integrado</li>
+                </ul>
+            </article>
+        </section>
+
+        <aside>
+            <h2>Status Rápido do Sistema</h2>
+            
+            <h3>Serviços Críticos</h3>
+            <ul>
+                <li>DHCP Server: Ativo e operacional</li>
+                <li>DNS Server: Ativo e operacional</li>
+                <li>Web Server (Apache): Ativo</li>
+                <li>Database Server (MySQL): Ativo</li>
+                <li>Backup Server: Próxima execução em 6 horas</li>
+            </ul>
+            
+            <h3>Avisos Importantes</h3>
+            <p>Manutenção programada: Atualização de segurança no firewall principal agendada para <time datetime="2025-04-20T02:00">20/04/2025 às 02:00</time></p>
+            <p>Capacidade: Switch SWI-DIST-02 operando próximo ao limite de banda (85%)</p>
+        </aside>
+    </main>
+
+    <footer>
+        <hr>
+        <p>
+            <strong>Portal de Inventário de TI</strong> - Sistema de Documentação Técnica<br>
+            &copy; 2025 Departamento de Tecnologia da Informação. Todos os direitos reservados.<br>
+            Última atualização: <time datetime="2025-04-14T15:30:00-03:00">14 de Abril de 2025, 15:30</time>
+        </p>
+        <p><a href="#topo"> Voltar ao Topo</a></p>
+    </footer>
+</body>
+</html>
